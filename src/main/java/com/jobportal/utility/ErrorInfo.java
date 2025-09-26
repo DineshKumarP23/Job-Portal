@@ -1,0 +1,22 @@
+package com.jobportal.utility;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class ErrorInfo {
+    private String errorMessage;
+    private Integer errorCode;
+    private LocalDateTime timeStamp;
+
+    public ErrorInfo(String message, int value, LocalDateTime now) {
+        this.errorMessage = message;
+        this.errorCode = value;
+        this.timeStamp = now;
+    }
+}
