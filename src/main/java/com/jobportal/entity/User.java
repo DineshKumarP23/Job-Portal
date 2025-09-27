@@ -13,14 +13,14 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document(collection = "users")
 public class User {
     @Id
-    private String id;
+    private Long id;
     private String name;
     @Indexed(unique = true)
     private String email;
     private String password;
     private AccountType accountType;
 
-    public User(String id, String name, String email, String password, AccountType accountType) {
+    public User(Long id, String name, String email, String password, AccountType accountType) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -30,5 +30,13 @@ public class User {
 
     public UserDTO toDTO() {
         return new UserDTO(this.id, this.name, this.email, this.password, this.accountType);
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public Object getName() {
+        return name;
     }
 }

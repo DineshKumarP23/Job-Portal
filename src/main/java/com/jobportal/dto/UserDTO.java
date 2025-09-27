@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class UserDTO {
-    private String id;
+    private Long id;
     @NotBlank(message = "{user.name.absent}")
     private String name;
     @NotBlank(message = "{user.email.absent}")
@@ -21,7 +21,7 @@ public class UserDTO {
     private String password;
     private AccountType accountType;
 
-    public UserDTO(String id, String name, String email, String password, AccountType accountType) {
+    public UserDTO(Long id, String name, String email, String password, AccountType accountType) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -31,5 +31,21 @@ public class UserDTO {
 
     public User toEntity() {
         return new User(this.id, this.name, this.email, this.password, this.accountType);
+    }
+
+    public void setId(Long users) {
+        this.id = users;
+    }
+
+    public void setPassword(String encode) {
+        this.password = encode;
+    }
+
+    public CharSequence getPassword() {
+        return password;
+    }
+
+    public String getEmail() {
+        return email;
     }
 }
